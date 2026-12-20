@@ -63,6 +63,14 @@ details li{margin:4px 0}
 .sitecard dl{margin:0}
 .sitecard dt{font-size:.8rem;font-weight:700;color:var(--ink2);margin-top:10px}
 .sitecard dd{margin:2px 0 0;font-size:.94rem}
+.updated{margin:14px 0 0;font-size:.9rem;color:var(--ink2)}
+.seen{color:var(--done);font-weight:700}
+.sitecard .now{margin:10px 0 0;padding:9px 11px;border-radius:var(--r);background:var(--wait-soft);font-size:.9rem}
+.sitecard .now b{font-variant-numeric:tabular-nums}
+.night{border-collapse:collapse;width:100%;max-width:640px;font-size:.95rem;font-variant-numeric:tabular-nums}
+.night th,.night td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+.night th{font-size:.8rem;color:var(--ink2);font-weight:700}
+.night td+td,.night th+th{text-align:right}
 .runs{margin:0;padding-left:20px;max-width:66ch}
 .runs li{margin:6px 0}
 footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
@@ -75,6 +83,7 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
 <header class="wrap">
 <h1>0 → 1,000<br>visitors, six sites</h1>
 <p class="sub">The marketing platform plans, writes tracked links, measures and reports every day. What it cannot do is open accounts. This page lists what is left for a person, in the order that brings visitors fastest.</p>
+<p class="updated" id="updated">The platform updates this page every morning.</p>
 <p class="truth"><strong>Software alone will not reach 1,000.</strong> Today one channel publishes (Nostr). Reach comes from search, from accounts on the networks where the audience is, or from a budget. Each step below opens one of those.</p>
 </header>
 
@@ -93,6 +102,12 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
 <p>The count for each site started on 20 December 2026. The live figures are on the private dashboard.</p>
 <div class="sites" id="sites"></div>
 
+<section id="studio" hidden>
+<h2>Last night in the studio</h2>
+<p id="studio-sub"></p>
+<table class="night"><thead><tr><th>Kind of piece</th><th>Published</th><th>Candidates</th><th>Time each</th></tr></thead><tbody id="studio-rows"></tbody></table>
+</section>
+
 <h2>What already runs every day, without anyone</h2>
 <ul class="runs">
 <li>A search audit of every page of every site, and a note to the search engines when a page changes.</li>
@@ -101,9 +116,12 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
 <li>Every published link is a short tracked link, so each post is scored by clicks, sign-ups and messages.</li>
 <li>The next calendar takes more from what worked and less from what did not.</li>
 <li>A weekly report per site by e-mail, and a protection check of all sites.</li>
+<li>From 22:00 to 09:00 a night studio makes pictures, short videos and the e-mail look for each brand in its own style. Several candidates are made for every piece, a critic marks them, and only the best is published.</li>
+<li>Grace gets a picture and a 12-second video for the day's devotion every morning, behind the "Share today" button on the devotion page.</li>
+<li>Facets draws a result card on the visitor's own device when they ask for one, with WhatsApp sharing and a compare link. Opened cards are counted as a total per day.</li>
 <li>Paid ads and the AI writer stay off until a budget is set for them.</li>
 </ul>
-<footer>Written 20 December 2026. This page is not listed in search engines.</footer>
+<footer>Written 20 December 2026. The status is refreshed by the platform every morning. This page is not listed in search engines.</footer>
 </main>
 
 <script>
@@ -113,6 +131,12 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
   var ALL = Object.keys(SITES);
   var PHASES = [
     ['Today', [
+      { id: 'seed-grace', title: 'Share Grace\'s daily picture on your own WhatsApp status', why: 'The fastest reach there is, and it costs nothing. Every morning there is a picture and a 12-second video for the day\'s devotion. A status is seen by everyone who has your number. A handful of people doing this daily reach more than every channel the platform has today.',
+        time: '1 minute a day', cost: 'no cost', sites: ['grace'],
+        steps: ['Open the devotion page on the phone.', 'Press "Share today", then "Share the picture".', 'Choose WhatsApp, then "My status".', 'Ask three people from church to do the same for a week.'] },
+      { id: 'seed-facets', title: 'Send your own Facets result card to three people', why: 'After an assessment the result page now makes a picture of the result, with a link to compare. People who arrive to compare with someone they know finish the assessment far more often than people from a search. Every card that is sent can bring the next sender.',
+        time: '10 minutes', cost: 'no cost', sites: ['facets'],
+        steps: ['Take one assessment on the phone.', 'Under the result press "Make a card to share".', 'Send it on WhatsApp to three people who would be curious about their own result.'] },
       { id: 'gsc', title: 'Add Search Console for all six sites', why: 'Search is where most visitors will come from. Without this nobody can see which searches already find a site. It is free and first on the setup list.',
         time: '20 minutes', cost: 'no cost', sites: ALL, setup: 1,
         steps: ['Open Google Search Console and add each site as a Domain property.', 'Add the TXT record it shows at the site\'s DNS host.', 'Submit the sitemap of each site.', 'Create the read-only service account and add it to each property, so the platform reads the search figures every day.'] }
@@ -212,6 +236,45 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
     a.appendChild(dl); grid.appendChild(a);
   });
   tally();
+
+  // what the platform reports about itself, refreshed every morning
+  var NAMES = { nostr: 'Nostr', bluesky: 'Bluesky', facebook: 'Facebook', instagram: 'Instagram', pinterest: 'Pinterest', youtube: 'YouTube', tiktok: 'TikTok', x: 'X', linkedin: 'LinkedIn', mastodon: 'Mastodon' };
+  fetch('status.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (st) {
+    document.getElementById('updated').textContent = 'The platform updates this page every morning. Last update: ' + st.updated + '.';
+    Object.keys(st.done || {}).forEach(function (id) {
+      var box = document.getElementById('t-' + id);
+      if (!box || !st.done[id]) return;
+      box.checked = true;
+      var meta = box.parentNode.querySelector('.meta');
+      if (meta) meta.insertBefore(el('span', 'seen', 'done, seen by the platform'), meta.firstChild);
+    });
+    tally();
+    document.querySelectorAll('.sitecard').forEach(function (card, i) {
+      var f = (st.sites || {})[CARDS[i][0]];
+      if (!f) return;
+      var now = el('p', 'now');
+      var live = f.channels_live.map(function (c) { return NAMES[c] || c; });
+      var all = f.channels_live.length + f.channels_waiting.length;
+      function part(n, text) { now.appendChild(el('b', '', String(n))); now.appendChild(document.createTextNode(text)); }
+      if (f.paused) now.appendChild(document.createTextNode('Paused on the platform. '));
+      part(f.channels_live.length, ' of ' + all + ' channels publish' + (live.length ? ' (' + live.join(', ') + '). ' : '. '));
+      part(f.published_7d, (f.published_7d === 1 ? ' post' : ' posts') + ' in the last 7 days, ');
+      part(f.planned_7d, ' planned for the next 7. ');
+      part(f.studio_pieces, (f.studio_pieces === 1 ? ' studio piece' : ' studio pieces') + ' last night, ' + f.studio_total + ' so far. ');
+      now.appendChild(document.createTextNode(f.counted ? 'Visitors are being counted.' : 'Visitors cannot be counted yet.'));
+      card.insertBefore(now, card.querySelector('dl'));
+    });
+    var kinds = (st.studio || {}).kinds || [];
+    if (kinds.length) {
+      var rows = document.getElementById('studio-rows');
+      kinds.forEach(function (k) {
+        var tr = el('tr'); tr.appendChild(el('td', '', k.label)); tr.appendChild(el('td', '', String(k.made))); tr.appendChild(el('td', '', String(k.candidates)));
+        tr.appendChild(el('td', '', k.seconds >= 90 ? (k.seconds / 60).toFixed(1) + ' min' : Math.round(k.seconds) + ' s')); rows.appendChild(tr);
+      });
+      document.getElementById('studio-sub').textContent = 'Night of ' + st.studio.night + '. The studio works from 22:00 to 09:00 Zurich time at the lowest priority. ' + st.studio.queued + ' pieces are waiting for the next night.';
+      document.getElementById('studio').hidden = false;
+    }
+  }).catch(function () {});
 })();
 </script>
 </body>

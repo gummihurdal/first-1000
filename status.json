@@ -1,0 +1,170 @@
+{
+ "updated": "2026-12-20 13:25 UTC",
+ "done": {
+  "gsc": false,
+  "ai": false,
+  "bsky": false,
+  "meta": false,
+  "resend": false,
+  "pin": false,
+  "bearly-social": false,
+  "video": false,
+  "linkedin": false,
+  "counter": false,
+  "kontor": false,
+  "ads": false
+ },
+ "sites": {
+  "grace": {
+   "paused": false,
+   "channels_live": [
+    "nostr"
+   ],
+   "channels_waiting": [
+    "facebook",
+    "instagram",
+    "pinterest",
+    "youtube",
+    "tiktok",
+    "bluesky",
+    "x"
+   ],
+   "published_7d": 1,
+   "planned_7d": 30,
+   "counted": true,
+   "studio_pieces": 55,
+   "studio_total": 55
+  },
+  "bearly": {
+   "paused": false,
+   "channels_live": [],
+   "channels_waiting": [
+    "instagram",
+    "pinterest",
+    "tiktok",
+    "facebook",
+    "youtube",
+    "bluesky"
+   ],
+   "published_7d": 0,
+   "planned_7d": 19,
+   "counted": false,
+   "studio_pieces": 24,
+   "studio_total": 24
+  },
+  "facets": {
+   "paused": false,
+   "channels_live": [
+    "nostr"
+   ],
+   "channels_waiting": [
+    "bluesky",
+    "pinterest",
+    "instagram",
+    "x"
+   ],
+   "published_7d": 0,
+   "planned_7d": 12,
+   "counted": true,
+   "studio_pieces": 16,
+   "studio_total": 16
+  },
+  "azure": {
+   "paused": false,
+   "channels_live": [],
+   "channels_waiting": [
+    "linkedin",
+    "bluesky",
+    "mastodon",
+    "x"
+   ],
+   "published_7d": 0,
+   "planned_7d": 7,
+   "counted": true,
+   "studio_pieces": 12,
+   "studio_total": 12
+  },
+  "games": {
+   "paused": false,
+   "channels_live": [
+    "nostr"
+   ],
+   "channels_waiting": [
+    "bluesky",
+    "facebook",
+    "x"
+   ],
+   "published_7d": 0,
+   "planned_7d": 5,
+   "counted": true,
+   "studio_pieces": 7,
+   "studio_total": 7
+  },
+  "kontor": {
+   "paused": true,
+   "channels_live": [
+    "nostr"
+   ],
+   "channels_waiting": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest"
+   ],
+   "published_7d": 0,
+   "planned_7d": 0,
+   "counted": true,
+   "studio_pieces": 0,
+   "studio_total": 0
+  }
+ },
+ "studio": {
+  "night": "2026-12-20",
+  "queued": 28,
+  "kinds": [
+   {
+    "label": "Daily share picture",
+    "made": 12,
+    "candidates": 48,
+    "seconds": 1.8
+   },
+   {
+    "label": "Daily share video",
+    "made": 6,
+    "candidates": 6,
+    "seconds": 6.4
+   },
+   {
+    "label": "Post picture",
+    "made": 68,
+    "candidates": 227,
+    "seconds": 1.8
+   },
+   {
+    "label": "Short video",
+    "made": 18,
+    "candidates": 54,
+    "seconds": 5.9
+   },
+   {
+    "label": "Animated graphic",
+    "made": 5,
+    "candidates": 15,
+    "seconds": 7.5
+   },
+   {
+    "label": "E-mail theme",
+    "made": 5,
+    "candidates": 15,
+    "seconds": 1.1
+   },
+   {
+    "label": "Pool picture",
+    "made": 4,
+    "candidates": 4,
+    "seconds": 278.1
+   }
+  ]
+ }
+}
