@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>First 1,000 visitors: what to do, in order</title>
+<style>
+:root{--paper:#edf0f3;--card:#fff;--ink:#121c26;--ink2:#4a5866;--line:#cbd3db;--act:#1d4ed8;--act-soft:#e3eafc;--done:#17794a;--wait:#a85b00;--wait-soft:#fbf0de;--r:10px}
+@media (prefers-color-scheme:dark){:root{--paper:#0f151c;--card:#17202a;--ink:#e8edf2;--ink2:#9fb0c0;--line:#2b3947;--act:#8fb0ff;--act-soft:#1c2a4a;--done:#5fd09a;--wait:#f0b45c;--wait-soft:#33270f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue","Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 28px}
+h1{margin:0;font-size:clamp(2.4rem,1.4rem + 5vw,4.4rem);line-height:.98;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.sub{margin:18px 0 0;max-width:60ch;font-size:1.12rem;color:var(--ink2)}
+.truth{margin:22px 0 0;padding:14px 16px;border-left:4px solid var(--wait);background:var(--wait-soft);border-radius:0 var(--r) var(--r) 0;max-width:68ch}
+h2{margin:56px 0 6px;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+h2+p{margin:0 0 18px;color:var(--ink2);max-width:64ch}
+a{color:var(--act)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px;border-radius:4px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0}
+.bar-in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.count{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{flex:1 1 120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;min-width:100px}
+.track i{display:block;height:100%;width:0;background:var(--done);transition:width .25s}
+.chips{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}
+.chip{font:inherit;font-size:.86rem;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.phase{margin:34px 0 10px;font-size:1.02rem;font-weight:700;color:var(--ink2)}
+ol.tasks{list-style:none;margin:0;padding:0;counter-reset:t}
+.task{counter-increment:t;position:relative;display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:0 0 18px}
+.task::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
+.task:last-child::before{display:none}
+.task[hidden]{display:none}
+.tick{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;border-radius:50%;border:2px solid var(--ink);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.tick::after{content:counter(t);font:700 1rem/1 inherit;color:var(--ink);font-variant-numeric:tabular-nums}
+.tick:checked{background:var(--done);border-color:var(--done)}
+.tick:checked::after{content:"✓";color:#fff}
+.body{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.task h3{margin:0;font-size:1.1rem;line-height:1.3;letter-spacing:-.01em}
+.task p{margin:6px 0 0;color:var(--ink2)}
+.tick:checked+.body h3{text-decoration:line-through;color:var(--ink2)}
+.meta{display:flex;gap:6px 8px;flex-wrap:wrap;margin-top:10px;font-size:.84rem}
+.meta span{padding:2px 9px;border-radius:99px;background:var(--paper);color:var(--ink2)}
+.meta .site{background:var(--act-soft);color:var(--act)}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:.94rem;color:var(--act)}
+details ol{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+details li{margin:4px 0}
+.rule{margin:6px 0 24px 58px;padding:14px 16px;border:2px dashed var(--wait);border-radius:var(--r);background:var(--wait-soft)}
+.rule b{display:block}
+
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.sitecard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.sitecard h3{margin:0;font-size:1.08rem}
+.sitecard .url{font-size:.86rem;color:var(--ink2)}
+.goal{margin:10px 0 12px;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.goal small{font-weight:400;font-size:.84rem;color:var(--ink2);letter-spacing:0}
+.sitecard dl{margin:0}
+.sitecard dt{font-size:.8rem;font-weight:700;color:var(--ink2);margin-top:10px}
+.sitecard dd{margin:2px 0 0;font-size:.94rem}
+.runs{margin:0;padding-left:20px;max-width:66ch}
+.runs li{margin:6px 0}
+footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
+@media (max-width:520px){header{padding-top:36px}.rule{margin-left:0}.task{grid-template-columns:40px 1fr;gap:0 10px}.tick{width:40px;height:40px}.task::before{left:19px;top:42px}}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}}
+@media print{.bar{position:static}.chips{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>0 → 1,000<br>visitors, six sites</h1>
+<p class="sub">The marketing platform plans, writes tracked links, measures and reports every day. What it cannot do is open accounts. This page lists what is left for a person, in the order that brings visitors fastest.</p>
+<p class="truth"><strong>Software alone will not reach 1,000.</strong> Today one channel publishes (Nostr). Reach comes from search, from accounts on the networks where the audience is, or from a budget. Each step below opens one of those.</p>
+</header>
+
+<div class="bar"><div class="wrap bar-in">
+<span class="count" id="count" aria-live="polite">0 of 0 done</span>
+<span class="track" aria-hidden="true"><i id="fill"></i></span>
+<div class="chips" id="chips" role="group" aria-label="Show steps for one site"></div>
+</div></div>
+
+<main class="wrap">
+<h2>The steps, in order</h2>
+<p>Tick a step when it is done. The ticks are kept in this browser only. Exact clicks for each account are in <code>SETUP.md</code> on the server; the step number is given.</p>
+<div id="list"></div>
+
+<h2>Site by site</h2>
+<p>The count for each site started on 20 December 2026. The live figures are on the private dashboard.</p>
+<div class="sites" id="sites"></div>
+
+<h2>What already runs every day, without anyone</h2>
+<ul class="runs">
+<li>A search audit of every page of every site, and a note to the search engines when a page changes.</li>
+<li>A visitor count that leaves out scanners and bots, so the 1,000 are real browsers.</li>
+<li>A 14-day calendar per site, drawn from each brand's own posts and voice, with banned words blocked in code.</li>
+<li>Every published link is a short tracked link, so each post is scored by clicks, sign-ups and messages.</li>
+<li>The next calendar takes more from what worked and less from what did not.</li>
+<li>A weekly report per site by e-mail, and a protection check of all sites.</li>
+<li>Paid ads and the AI writer stay off until a budget is set for them.</li>
+</ul>
+<footer>Written 20 December 2026. This page is not listed in search engines.</footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var SITES = { grace: 'Grace', bearly: 'Bearly Straight', facets: 'Facets', azure: 'Azure Nexus', games: 'Games', kontor: 'Kontor Studio' };
+  var ALL = Object.keys(SITES);
+  var PHASES = [
+    ['Today', [
+      { id: 'gsc', title: 'Add Search Console for all six sites', why: 'Search is where most visitors will come from. Without this nobody can see which searches already find a site. It is free and first on the setup list.',
+        time: '20 minutes', cost: 'no cost', sites: ALL, setup: 1,
+        steps: ['Open Google Search Console and add each site as a Domain property.', 'Add the TXT record it shows at the site\'s DNS host.', 'Submit the sitemap of each site.', 'Create the read-only service account and add it to each property, so the platform reads the search figures every day.'] }
+    ]],
+    ['This week', [
+      { id: 'ai', title: 'Turn on the AI writer', why: 'Without it the calendar repeats the posts written by hand: 24 for Grace, 14 for Bearly Straight, 12 for Facets, 11 for Azure Nexus, 4 for Games. With it each brand gets new posts, a weekly search article draft and e-mails in its own voice.',
+        time: '5 minutes', cost: 'a small monthly cap, for example 30 to 50 USD', sites: ALL, setup: 2,
+        steps: ['Create an Anthropic API key for marketing.', 'Put it in the platform\'s key file.', 'Set the monthly ceiling under [budget]. The engine records every call and stops at the ceiling.'] },
+      { id: 'bsky', title: 'Bluesky for Grace', why: 'The fastest win: no review, only an app password.',
+        time: '3 minutes', cost: 'no cost', sites: ['grace'], setup: 4,
+        steps: ['Create the account in the brand\'s name.', 'Settings, Privacy and security, App passwords: add one.', 'Put the handle and the app password in the brand\'s credentials file.'] },
+      { id: 'meta', title: 'Facebook Page and Instagram professional account for Grace', why: 'The largest audience for daily devotion content. Start now: Meta\'s side is the slow part.',
+        time: '45 minutes', cost: 'no cost', sites: ['grace'], setup: 3,
+        steps: ['Create the Page and the Instagram professional account, and link them.', 'Create the Meta app and the Page token that does not expire.', 'Switch the app to Live, with the site\'s privacy page as the policy address.'] }
+    ], { title: 'Add one network at a time.', text: 'Every posting adapter except Nostr has never met a real account. After each new account, confirm that the first real post appeared before adding the next.' }],
+    ['The next three weeks', [
+      { id: 'resend', title: 'Free a sending domain for e-mail', why: 'Grace can send. Bearly Straight and Azure Nexus cannot send confirmations or newsletters in their own name until the mail service allows another domain.',
+        time: '5 minutes', cost: 'no cost by removing the unused domain, or the paid plan', sites: ['bearly', 'azure'], setup: 5, steps: [] },
+      { id: 'pin', title: 'Pinterest for Grace and Bearly Straight', why: 'Devotion cards and plush pictures are searched for on Pinterest for months after posting. Apply early: the review takes time.',
+        time: '30 minutes, then the review', cost: 'no cost', sites: ['grace', 'bearly'], setup: 6, steps: [] },
+      { id: 'bearly-social', title: 'Instagram and TikTok for Bearly Straight', why: 'The two networks where a plush brand is found. Every post says "Pre-order" and links to the shop with a tracked link.',
+        time: '45 minutes', cost: 'no cost', sites: ['bearly'], setup: 3, steps: [] },
+      { id: 'video', title: 'YouTube Shorts and TikTok for Grace', why: 'The engine already makes a 12-second vertical video per post. Both networks keep uploads private until they have audited the app, so send both audit forms on the same day.',
+        time: '1 hour, then the audits', cost: 'no cost', sites: ['grace'], setup: 7, steps: [] },
+      { id: 'linkedin', title: 'LinkedIn company pages for Azure Nexus and Kontor Studio', why: 'Small companies look for a web studio or a security check on LinkedIn and in search, not on Instagram. Company pages only.',
+        time: '20 minutes, then the check', cost: 'no cost', sites: ['azure', 'kontor'], setup: 9, steps: [] },
+      { id: 'widgets', title: 'Say the word: contact button and sign-up on the other sites', why: 'Grace has the contact button and the newsletter sign-up on every page. The same is ready for the other sites and waits for a yes.',
+        time: 'one line', cost: 'no cost', sites: ['bearly', 'facets', 'azure', 'games'], steps: [] },
+      { id: 'counter', title: 'One line in the Bearly Straight theme', why: 'The shop is the only site whose visitors cannot be counted yet. The counter sets no cookie and keeps no personal record.',
+        time: '2 minutes', cost: 'no cost', sites: ['bearly'], setup: 11, steps: [] },
+      { id: 'kontor', title: 'Kontor Studio: Google Business Profile, directories, switch the brand on', why: 'A studio in Vienna is found through the map entry and the trade directories. On the platform the brand is paused until its texts have been read.',
+        time: '1 hour', cost: 'no cost', sites: ['kontor'], steps: [] },
+      { id: 'decide', title: 'Three decisions that hold traffic back', why: 'Spanish pages with their own addresses for Grace (the Spanish searches have no page to land on). The name for Games. The open fixes on the Bearly Straight shop.',
+        time: 'three answers', cost: 'no cost', sites: ['grace', 'games', 'bearly'], steps: [] }
+    ]],
+    ['When speed matters more than cost', [
+      { id: 'ads', title: 'A first, small ad budget', why: 'Reach from zero grows slowly. Once the scoring shows which posts earn clicks, a small budget behind exactly those posts is the fastest way to the first 1,000. Nothing is spent until a number is set, and campaigns are created paused.',
+        time: '30 minutes', cost: 'what you set', sites: ['grace', 'bearly'], setup: 10, steps: [] }
+    ]]
+  ];
+  var CARDS = [
+    ['grace', 'Grace for Every Day', 'graceforevery.day', 'Contact button, newsletter with confirmation, welcome series, posts on Nostr.', 'Search in English and Spanish, then Facebook, Instagram and Pinterest.'],
+    ['bearly', 'Bearly Straight', 'bearlystraight.net', 'Calendar and posts are written. Nothing is published: no account is connected.', 'Instagram, Pinterest and TikTok, and the counter line in the theme.'],
+    ['facets', 'Facets', 'facets.azurenexus.com', 'Posts on Nostr with tracked links. No new assessments or guides until 1,000: marketing only.', 'Search Console, Bluesky, picture cards on Pinterest and Instagram.'],
+    ['azure', 'Azure Nexus', 'azurenexus.com', 'Guides in English and German, calendar written.', 'Search Console and a LinkedIn company page. Audience: companies with 1 to about 50 people.'],
+    ['games', 'AzureNexus Games', 'games.azurenexus.com', 'Posts on Nostr. Only four posts in the bank, so the AI writer matters most here.', 'The name decision, Search Console, Bluesky, short clips.'],
+    ['kontor', 'Kontor Studio', 'kontorstudio.eu', 'Launched 20 December with a clean search audit. Paused on the platform.', 'Search Console, Google Business Profile, LinkedIn, directories.']
+  ];
+
+  var KEY = 'first1000.done', done = {}, show = '';
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { done = {}; }
+  var list = document.getElementById('list'), total = 0;
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  PHASES.forEach(function (ph) {
+    list.appendChild(el('p', 'phase', ph[0]));
+    var ol = el('ol', 'tasks');
+    ph[1].forEach(function (t) {
+      total++;
+      var li = el('li', 'task'); li.dataset.sites = t.sites.join(' ');
+      var box = el('input', 'tick'); box.type = 'checkbox'; box.id = 't-' + t.id; box.checked = !!done[t.id]; box.setAttribute('aria-label', 'Done: ' + t.title);
+      box.addEventListener('change', function () { done[t.id] = box.checked; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} tally(); });
+      var body = el('div', 'body'); body.appendChild(el('h3', '', t.title)); body.appendChild(el('p', '', t.why));
+      var meta = el('div', 'meta'); meta.appendChild(el('span', '', t.time)); meta.appendChild(el('span', '', t.cost));
+      if (t.setup) meta.appendChild(el('span', '', 'SETUP.md step ' + t.setup));
+      (t.sites.length === ALL.length ? ['all six sites'] : t.sites.map(function (s) { return SITES[s]; })).forEach(function (s) { meta.appendChild(el('span', 'site', s)); });
+      body.appendChild(meta);
+      if (t.steps.length) { var d = el('details'); d.appendChild(el('summary', '', 'How')); var o = el('ol'); t.steps.forEach(function (s) { o.appendChild(el('li', '', s)); }); d.appendChild(o); body.appendChild(d); }
+      li.appendChild(box); li.appendChild(body); ol.appendChild(li);
+    });
+    list.appendChild(ol);
+    if (ph[2]) { var r = el('div', 'rule'); r.appendChild(el('b', '', ph[2].title)); r.appendChild(document.createTextNode(ph[2].text)); list.appendChild(r); }
+  });
+  // one numbering across all phases
+  var n = 0; document.querySelectorAll('ol.tasks').forEach(function (ol) { ol.style.counterReset = 't ' + n; n += ol.children.length; });
+
+  function tally() {
+    var k = document.querySelectorAll('.tick:checked').length;
+    document.getElementById('count').textContent = k + ' of ' + total + ' done';
+    document.getElementById('fill').style.width = (total ? 100 * k / total : 0) + '%';
+  }
+  var chips = document.getElementById('chips');
+  [['', 'All sites']].concat(ALL.map(function (s) { return [s, SITES[s]]; })).forEach(function (c) {
+    var b = el('button', 'chip', c[1]); b.type = 'button'; b.setAttribute('aria-pressed', c[0] === show ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      show = c[0];
+      chips.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.task').forEach(function (t) { t.hidden = !!show && t.dataset.sites.split(' ').indexOf(show) < 0; });
+    });
+    chips.appendChild(b);
+  });
+  var grid = document.getElementById('sites');
+  CARDS.forEach(function (c) {
+    var a = el('article', 'sitecard'); a.appendChild(el('h3', '', c[1])); a.appendChild(el('div', 'url', c[2]));
+    var g = el('p', 'goal', '1,000 '); g.appendChild(el('small', '', 'visitors is the goal')); a.appendChild(g);
+    var dl = el('dl'); dl.appendChild(el('dt', '', 'Running')); dl.appendChild(el('dd', '', c[3])); dl.appendChild(el('dt', '', 'Opens the most reach')); dl.appendChild(el('dd', '', c[4]));
+    a.appendChild(dl); grid.appendChild(a);
+  });
+  tally();
+})();
+</script>
+</body>
+</html>
