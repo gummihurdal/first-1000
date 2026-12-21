@@ -73,6 +73,21 @@ details li{margin:4px 0}
 .night td+td,.night th+th{text-align:right}
 .runs{margin:0;padding-left:20px;max-width:66ch}
 .runs li{margin:6px 0}
+ol.runs li{margin:10px 0}
+.scroll{overflow-x:auto;margin:18px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.grid{border-collapse:collapse;width:100%;font-size:.92rem}
+.grid th,.grid td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+.grid tr:last-child td,.grid tr:last-child th{border-bottom:0}
+.grid thead th{font-size:.8rem;color:var(--ink2);font-weight:700;white-space:nowrap}
+.grid tbody th{font-weight:700;white-space:nowrap}
+.need{min-width:720px}
+.where{min-width:640px;font-size:.86rem}
+.where th,.where td{padding:9px 5px}
+.where th:first-child{padding-left:12px}
+.where td{white-space:nowrap;color:var(--ink2)}
+.where td.todo{color:var(--wait);font-weight:700}
+.where td.live{color:var(--done);font-weight:700}
+.note{margin:12px 0 0;color:var(--ink2);max-width:68ch;font-size:.95rem}
 footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
 @media (max-width:520px){header{padding-top:36px}.rule{margin-left:0}.task{grid-template-columns:40px 1fr;gap:0 10px}.tick{width:40px;height:40px}.task::before{left:19px;top:42px}}
 @media (prefers-reduced-motion:reduce){.track i{transition:none}}
@@ -82,9 +97,9 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
 <body>
 <header class="wrap">
 <h1>0 → 1,000<br>visitors, six sites</h1>
-<p class="sub">The marketing platform plans, writes tracked links, measures and reports every day. What it cannot do is open accounts. This page lists what is left for a person, in the order that brings visitors fastest.</p>
+<p class="sub">The marketing platform plans, writes tracked links, measures and reports every day, and the night studio makes every piece in the formats of Facebook, Instagram, TikTok, YouTube Shorts, Pinterest, X and Threads. What it cannot do is open accounts. This page lists what is left for a person, in the order that brings visitors fastest.</p>
 <p class="updated" id="updated">The platform updates this page every morning.</p>
-<p class="truth"><strong>Software alone will not reach 1,000.</strong> Today one channel publishes (Nostr). Reach comes from search, from accounts on the networks where the audience is, or from a budget. Each step below opens one of those.</p>
+<p class="truth"><strong>Software alone will not reach 1,000.</strong> Today one channel publishes (Nostr), and no site has an account on any of the large networks. Reach comes from search, from accounts on the networks where the world is, or from a budget. Each step below opens one of those.</p>
 </header>
 
 <div class="bar"><div class="wrap bar-in">
@@ -97,6 +112,35 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
 <h2>The steps, in order</h2>
 <p>Tick a step when it is done. The ticks are kept in this browser only. Exact clicks for each account are in <code>SETUP.md</code> on the server; the step number is given.</p>
 <div id="list"></div>
+
+<h2 id="automatic">How the posting becomes fully automatic</h2>
+<p>Each network needs three things from a person, once. After that nobody has to touch it.</p>
+<ol class="runs">
+<li><b>You open the account.</b> Every network asks for a person at sign-up: an e-mail address, often a phone number, sometimes a picture puzzle. Accounts opened by software are closed by the networks, so this part stays with you. It is always a brand account or a Page, never a personal profile.</li>
+<li><b>You create the key.</b> Each network has a developers' page where the owner of an account allows a program to post for it. The result is a long code, a token. The clicks are in <code>SETUP.md</code> under the step number in the table. We can also do it together: you sign in, I name each click.</li>
+<li><b>The key goes in the brand's key file on the server.</b> Not in a chat and not on this page. The file already lists every name it expects.</li>
+<li><b>The platform takes over.</b> It checks the key and sends the first post, and that first post is looked at once by hand, to see that the public can see it. From then on every post goes out on its planned day with its own words for that network, its picture or video from the night studio and a counted link. Keys that run out are renewed by the platform. A post that a network refuses is tried again in the next hourly run.</li>
+<li><b>Some networks hold back posts made by software until they have reviewed the app.</b> The table says which. Until a review is through, the pieces for that network wait in the studio gallery with their words, ready to upload by hand in about a minute each.</li>
+</ol>
+<div class="scroll"><table class="grid need">
+<thead><tr><th>Network</th><th>You open</th><th>You hand over</th><th>Public posts by software</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><th>Facebook</th><td>One Page per brand</td><td>Page number and Page token. SETUP.md step 3</td><td>At once</td><td>None</td></tr>
+<tr><th>Instagram</th><td>One professional account per brand, linked to its Page</td><td>Account number; the same token. Step 3</td><td>At once</td><td>None</td></tr>
+<tr><th>Threads</th><td>The profile that comes with the Instagram account</td><td>A Threads token from the same Meta app</td><td>At once for our own accounts. The posting part for Threads is not written yet: about an hour of work once the first account exists</td><td>None</td></tr>
+<tr><th>TikTok</th><td>One account per brand</td><td>App key and token. Step 8</td><td>After TikTok has audited the app. Before that, private posts only</td><td>None</td></tr>
+<tr><th>YouTube</th><td>One channel per brand</td><td>One sign-in per channel. Step 7</td><td>After YouTube has audited the project. Before that, uploads stay private</td><td>None</td></tr>
+<tr><th>Pinterest</th><td>One business account and one board per brand</td><td>Token and board number. Step 6</td><td>After Pinterest grants Standard access</td><td>None</td></tr>
+<tr><th>X</th><td>One account per brand</td><td>App key and token. Step 12</td><td>At once</td><td>X bills every post made by software. The rate is shown in its developer console</td></tr>
+<tr><th>LinkedIn</th><td>One company page per brand</td><td>Page number and token. Step 9</td><td>After LinkedIn approves the app</td><td>None</td></tr>
+<tr><th>Bluesky</th><td>One account per brand</td><td>Handle and app password. Step 4</td><td>At once</td><td>None</td></tr>
+</tbody></table></div>
+<p class="note">Every posting part except Nostr was written from the network's own documentation and has never met a real account. That is why the first post on each network is checked by hand.</p>
+
+<h2>Which site goes where</h2>
+<p>43 accounts in all. The choice per site is the platform's suggestion and changes with a word.</p>
+<div class="scroll"><table class="grid where"><thead id="where-head"></thead><tbody id="where-rows"></tbody></table></div>
+<p class="note">It is less work than it looks. One Facebook profile administers all six Pages, and nothing is posted on the profile. One Meta sign-in covers Facebook, Instagram and Threads. One Google account can own all four YouTube channels. One app per network serves every brand, so each key is worked out once, on Grace, and then repeated for the next brand in minutes.</p>
 
 <h2>Site by site</h2>
 <p>The count for each site started on 20 December 2026. The live figures are on the private dashboard.</p>
@@ -118,10 +162,11 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
 <li>A weekly report per site by e-mail, and a protection check of all sites.</li>
 <li>From 22:00 to 09:00 a night studio makes pictures, short videos and the e-mail look for each brand in its own style. Several candidates are made for every piece, a critic marks them, and only the best is published.</li>
 <li>Grace gets a picture and a 12-second video for the day's devotion every morning, behind the "Share today" button on the devotion page.</li>
-<li>Facets draws a result card on the visitor's own device when they ask for one, with WhatsApp sharing and a compare link. Opened cards are counted as a total per day.</li>
+<li>Every studio piece is cut for Pinterest, Instagram, Facebook, TikTok, X, YouTube Shorts and Threads, with its own words and counted link for each network.</li>
+<li>Facets draws a result card on the visitor's own device when they ask for one, with a compare link. Opened cards are counted as a total per day.</li>
 <li>Paid ads and the AI writer stay off until a budget is set for them.</li>
 </ul>
-<footer>Written 20 December 2026. The status is refreshed by the platform every morning. This page is not listed in search engines.</footer>
+<footer>Written 20 December 2026. Revised 21 December 2026: accounts on every large network and the way to automatic posting. The status is refreshed by the platform every morning. This page is not listed in search engines.</footer>
 </main>
 
 <script>
@@ -129,40 +174,44 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
   'use strict';
   var SITES = { grace: 'Grace', bearly: 'Bearly Straight', facets: 'Facets', azure: 'Azure Nexus', games: 'Games', kontor: 'Kontor Studio' };
   var ALL = Object.keys(SITES);
+  var VIDEO = ['grace', 'bearly', 'facets', 'games'];
   var PHASES = [
     ['Today', [
-      { id: 'seed-grace', title: 'Share Grace\'s daily picture on your own WhatsApp status', why: 'The fastest reach there is, and it costs nothing. Every morning there is a picture and a 12-second video for the day\'s devotion. A status is seen by everyone who has your number. A handful of people doing this daily reach more than every channel the platform has today.',
-        time: '1 minute a day', cost: 'no cost', sites: ['grace'],
-        steps: ['Open the devotion page on the phone.', 'Press "Share today", then "Share the picture".', 'Choose WhatsApp, then "My status".', 'Ask three people from church to do the same for a week.'] },
-      { id: 'seed-facets', title: 'Send your own Facets result card to three people', why: 'After an assessment the result page now makes a picture of the result, with a link to compare. People who arrive to compare with someone they know finish the assessment far more often than people from a search. Every card that is sent can bring the next sender.',
-        time: '10 minutes', cost: 'no cost', sites: ['facets'],
-        steps: ['Take one assessment on the phone.', 'Under the result press "Make a card to share".', 'Send it on WhatsApp to three people who would be curious about their own result.'] },
       { id: 'gsc', title: 'Add Search Console for all six sites', why: 'Search is where most visitors will come from. Without this nobody can see which searches already find a site. It is free and first on the setup list.',
         time: '20 minutes', cost: 'no cost', sites: ALL, setup: 1,
-        steps: ['Open Google Search Console and add each site as a Domain property.', 'Add the TXT record it shows at the site\'s DNS host.', 'Submit the sitemap of each site.', 'Create the read-only service account and add it to each property, so the platform reads the search figures every day.'] }
+        steps: ['Open Google Search Console and add each site as a Domain property.', 'Add the TXT record it shows at the site\'s DNS host.', 'Submit the sitemap of each site.', 'Create the read-only service account and add it to each property, so the platform reads the search figures every day.'] },
+      { id: 'handles', title: 'One name and one mailbox per brand, before any account is opened', why: 'Forty-three accounts are to be opened. Every network wants an e-mail address it can reach and often a phone number. The same name everywhere makes a brand easy to find, and a mailbox per brand keeps the confirmations together.',
+        time: '30 minutes', cost: 'no cost', sites: ALL,
+        steps: ['Pick one name per brand and check that it is free on Instagram, TikTok, X, YouTube and Pinterest before opening anything.', 'Have one e-mail address per brand that you can read. Use it for every account of that brand.', 'Keep each login in a password manager and turn on two-step sign-in on every account.', 'Use the same logo, the same one-line description and the link to the site everywhere.'] },
+      { id: 'meta', title: 'Facebook Page, Instagram and Threads for every site', why: 'The largest audience there is, and three networks behind one sign-in. Posts made by software are public at once on our own Pages and accounts: there is no review to wait for. Grace goes first.',
+        time: '45 minutes for Grace, about 10 for each further brand', cost: 'no cost', sites: ALL, setup: 3,
+        steps: ['With your Facebook profile, create one Page per brand. The profile only administers; nothing is posted on it.', 'Create one Instagram account per brand, switch it to a professional account and link it to its Page.', 'Open Threads once from each Instagram account. The Threads profile is made with one tap.', 'Create one Meta app, make the Page tokens (they do not expire) and switch the app to Live, with the site\'s privacy page as the policy address.', 'Put the Page number, the Page token and the Instagram account number in the brand\'s key file.', 'When Grace\'s first post is confirmed, repeat the last step for the next brand.'] }
     ]],
     ['This week', [
-      { id: 'ai', title: 'Turn on the AI writer', why: 'Without it the calendar repeats the posts written by hand: 24 for Grace, 14 for Bearly Straight, 12 for Facets, 11 for Azure Nexus, 4 for Games. With it each brand gets new posts, a weekly search article draft and e-mails in its own voice.',
+      { id: 'tiktok', title: 'TikTok for Grace, Bearly Straight, Facets and Games', why: 'The widest reach for short video, and the studio already makes vertical videos every night. TikTok keeps posts made by software private until it has audited the app, so the audit is sent on the first day.',
+        time: '1 hour, then TikTok\'s audit', cost: 'no cost', sites: VIDEO, setup: 8,
+        steps: ['Create one TikTok account per brand.', 'On TikTok\'s developers\' page create one app with the Content Posting API and confirm the platform\'s domain.', 'Send the audit form the same day.', 'Put the app key and the token in the brand\'s key file.', 'Until the audit is through, upload the night\'s video by hand from the studio gallery: about a minute.'] },
+      { id: 'youtube', title: 'YouTube channels for Grace, Bearly Straight, Facets and Games', why: 'The same vertical videos go out as Shorts, and a Short is found by search for months. YouTube locks uploads made by software to private until it has audited the project, so this audit is sent on the first day too.',
+        time: '1 hour, then YouTube\'s audit', cost: 'no cost', sites: VIDEO, setup: 7,
+        steps: ['Under one Google account, create one channel per brand.', 'In the Google Cloud project from the Search Console step, turn on the YouTube Data API and set the consent screen to "In production".', 'Sign in once per channel. You open one link and paste back a code; it is not a password.', 'Send the audit form from the API console.'] },
+      { id: 'bluesky', title: 'Bluesky for every site', why: 'The quickest account of all: no review, only an app password. It is also the first real test of automatic posting from end to end.',
+        time: '3 minutes per brand', cost: 'no cost', sites: ALL, setup: 4,
+        steps: ['Create the account in the brand\'s name.', 'Settings, Privacy and security, App passwords: add one.', 'Put the handle and the app password in the brand\'s key file.'] },
+      { id: 'ai', title: 'Turn on the AI writer', why: 'Without it the calendar repeats the posts written by hand: 24 for Grace, 14 for Bearly Straight, 12 for Facets, 11 for Azure Nexus, 4 for Games. Daily posts on eight networks use that up in days. With it each brand gets new posts, a weekly search article draft and e-mails in its own voice.',
         time: '5 minutes', cost: 'a small monthly cap, for example 30 to 50 USD', sites: ALL, setup: 2,
-        steps: ['Create an Anthropic API key for marketing.', 'Put it in the platform\'s key file.', 'Set the monthly ceiling under [budget]. The engine records every call and stops at the ceiling.'] },
-      { id: 'bsky', title: 'Bluesky for Grace', why: 'The fastest win: no review, only an app password.',
-        time: '3 minutes', cost: 'no cost', sites: ['grace'], setup: 4,
-        steps: ['Create the account in the brand\'s name.', 'Settings, Privacy and security, App passwords: add one.', 'Put the handle and the app password in the brand\'s credentials file.'] },
-      { id: 'meta', title: 'Facebook Page and Instagram professional account for Grace', why: 'The largest audience for daily devotion content. Start now: Meta\'s side is the slow part.',
-        time: '45 minutes', cost: 'no cost', sites: ['grace'], setup: 3,
-        steps: ['Create the Page and the Instagram professional account, and link them.', 'Create the Meta app and the Page token that does not expire.', 'Switch the app to Live, with the site\'s privacy page as the policy address.'] }
-    ], { title: 'Add one network at a time.', text: 'Every posting adapter except Nostr has never met a real account. After each new account, confirm that the first real post appeared before adding the next.' }],
+        steps: ['Create an Anthropic API key for marketing.', 'Put it in the platform\'s key file.', 'Set the monthly ceiling under [budget]. The engine records every call and stops at the ceiling.'] }
+    ], { title: 'Add one network at a time.', text: 'Every posting part except Nostr has never met a real account. After each new network, confirm that the first real post appeared before adding the next. Within a network, Grace goes first and the other brands follow.' }],
     ['The next three weeks', [
+      { id: 'pinterest', title: 'Pinterest for Grace, Bearly Straight, Facets and Kontor Studio', why: 'Devotion cards, plush pictures and result cards are searched for on Pinterest for months after posting. Pins made by software are shown to the public only after Pinterest grants Standard access, so apply early.',
+        time: '30 minutes, then Pinterest\'s review', cost: 'no cost', sites: ['grace', 'bearly', 'facets', 'kontor'], setup: 6,
+        steps: ['Create one business account and one board per brand.', 'On Pinterest\'s developers\' page connect one app and ask for Standard access.', 'Put the token and the board number in the brand\'s key file.'] },
+      { id: 'x', title: 'X for Grace, Bearly Straight, Facets, Games and Azure Nexus', why: 'A world audience for short text and pictures. The accounts cost nothing. X bills every post made by software, so automatic posting starts when a monthly ceiling is set; until then the pieces can be posted by hand from the gallery.',
+        time: '20 minutes', cost: 'accounts: no cost. Automatic posting: X bills per post', sites: ['grace', 'bearly', 'facets', 'games', 'azure'], setup: 12,
+        steps: ['Create one account per brand.', 'On X\'s developers\' page create one app, look up the rate per post in the console and buy a small credit.', 'Put the app key and the token in the brand\'s key file.'] },
+      { id: 'linkedin', title: 'LinkedIn company pages for Azure Nexus and Kontor Studio', why: 'Small companies look for a web studio or a security check on LinkedIn and in search. Company pages only; nothing is posted from a person\'s profile.',
+        time: '20 minutes, then LinkedIn\'s check', cost: 'no cost', sites: ['azure', 'kontor'], setup: 9, steps: [] },
       { id: 'resend', title: 'Free a sending domain for e-mail', why: 'Grace can send. Bearly Straight and Azure Nexus cannot send confirmations or newsletters in their own name until the mail service allows another domain.',
         time: '5 minutes', cost: 'no cost by removing the unused domain, or the paid plan', sites: ['bearly', 'azure'], setup: 5, steps: [] },
-      { id: 'pin', title: 'Pinterest for Grace and Bearly Straight', why: 'Devotion cards and plush pictures are searched for on Pinterest for months after posting. Apply early: the review takes time.',
-        time: '30 minutes, then the review', cost: 'no cost', sites: ['grace', 'bearly'], setup: 6, steps: [] },
-      { id: 'bearly-social', title: 'Instagram and TikTok for Bearly Straight', why: 'The two networks where a plush brand is found. Every post says "Pre-order" and links to the shop with a tracked link.',
-        time: '45 minutes', cost: 'no cost', sites: ['bearly'], setup: 3, steps: [] },
-      { id: 'video', title: 'YouTube Shorts and TikTok for Grace', why: 'The engine already makes a 12-second vertical video per post. Both networks keep uploads private until they have audited the app, so send both audit forms on the same day.',
-        time: '1 hour, then the audits', cost: 'no cost', sites: ['grace'], setup: 7, steps: [] },
-      { id: 'linkedin', title: 'LinkedIn company pages for Azure Nexus and Kontor Studio', why: 'Small companies look for a web studio or a security check on LinkedIn and in search, not on Instagram. Company pages only.',
-        time: '20 minutes, then the check', cost: 'no cost', sites: ['azure', 'kontor'], setup: 9, steps: [] },
       { id: 'widgets', title: 'Say the word: contact button and sign-up on the other sites', why: 'Grace has the contact button and the newsletter sign-up on every page. The same is ready for the other sites and waits for a yes.',
         time: 'one line', cost: 'no cost', sites: ['bearly', 'facets', 'azure', 'games'], steps: [] },
       { id: 'counter', title: 'One line in the Bearly Straight theme', why: 'The shop is the only site whose visitors cannot be counted yet. The counter sets no cookie and keeps no personal record.',
@@ -173,17 +222,28 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
         time: 'three answers', cost: 'no cost', sites: ['grace', 'games', 'bearly'], steps: [] }
     ]],
     ['When speed matters more than cost', [
+      { id: 'service', title: 'A posting service instead of waiting for the reviews', why: 'TikTok, YouTube, Pinterest and LinkedIn each review a new app before its posts are public, and that can take days or weeks. Posting services such as Buffer, Postiz or Upload-Post have those reviews behind them. You connect each account by signing in, and the platform sends its posts through the service with one key. By their own price lists this costs from nothing to about 30 USD a month; check the list before choosing. The connection is not built yet: say the word and it is.',
+        time: '10 minutes per brand', cost: 'a monthly fee, by the service\'s price list', sites: ALL, steps: [] },
       { id: 'ads', title: 'A first, small ad budget', why: 'Reach from zero grows slowly. Once the scoring shows which posts earn clicks, a small budget behind exactly those posts is the fastest way to the first 1,000. Nothing is spent until a number is set, and campaigns are created paused.',
         time: '30 minutes', cost: 'what you set', sites: ['grace', 'bearly'], setup: 10, steps: [] }
     ]]
   ];
+  var NETS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['threads', 'Threads'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['pinterest', 'Pinterest'], ['x', 'X'], ['linkedin', 'LinkedIn'], ['bluesky', 'Bluesky']];
+  var WHERE = {
+    grace: ['facebook', 'instagram', 'threads', 'tiktok', 'youtube', 'pinterest', 'x', 'bluesky'],
+    bearly: ['facebook', 'instagram', 'threads', 'tiktok', 'youtube', 'pinterest', 'x', 'bluesky'],
+    facets: ['facebook', 'instagram', 'threads', 'tiktok', 'youtube', 'pinterest', 'x', 'bluesky'],
+    azure: ['facebook', 'instagram', 'threads', 'x', 'linkedin', 'bluesky'],
+    games: ['facebook', 'instagram', 'threads', 'tiktok', 'youtube', 'x', 'bluesky'],
+    kontor: ['facebook', 'instagram', 'threads', 'pinterest', 'linkedin', 'bluesky']
+  };
   var CARDS = [
-    ['grace', 'Grace for Every Day', 'graceforevery.day', 'Contact button, newsletter with confirmation, welcome series, posts on Nostr.', 'Search in English and Spanish, then Facebook, Instagram and Pinterest.'],
+    ['grace', 'Grace for Every Day', 'graceforevery.day', 'Contact button, newsletter with confirmation, welcome series, posts on Nostr.', 'Search in English and Spanish, then Facebook, Instagram, TikTok and Pinterest.'],
     ['bearly', 'Bearly Straight', 'bearlystraight.net', 'Calendar and posts are written. Nothing is published: no account is connected.', 'Instagram, Pinterest and TikTok, and the counter line in the theme.'],
-    ['facets', 'Facets', 'facets.azurenexus.com', 'Posts on Nostr with tracked links. No new assessments or guides until 1,000: marketing only.', 'Search Console, Bluesky, picture cards on Pinterest and Instagram.'],
+    ['facets', 'Facets', 'facets.azurenexus.com', 'Posts on Nostr with tracked links. No new assessments or guides until 1,000: marketing only.', 'Search Console, then result cards on Instagram, Pinterest and TikTok.'],
     ['azure', 'Azure Nexus', 'azurenexus.com', 'Guides in English and German, calendar written.', 'Search Console and a LinkedIn company page. Audience: companies with 1 to about 50 people.'],
-    ['games', 'AzureNexus Games', 'games.azurenexus.com', 'Posts on Nostr. Only four posts in the bank, so the AI writer matters most here.', 'The name decision, Search Console, Bluesky, short clips.'],
-    ['kontor', 'Kontor Studio', 'kontorstudio.eu', 'Launched 20 December with a clean search audit. Paused on the platform.', 'Search Console, Google Business Profile, LinkedIn, directories.']
+    ['games', 'AzureNexus Games', 'games.azurenexus.com', 'Posts on Nostr. Only four posts in the bank, so the AI writer matters most here.', 'The name decision, Search Console, short clips on TikTok and YouTube.'],
+    ['kontor', 'Kontor Studio', 'kontorstudio.eu', 'Launched 20 December with a clean search audit. Paused on the platform.', 'Search Console, Google Business Profile, LinkedIn, directories, then Instagram and Pinterest.']
   ];
 
   var KEY = 'first1000.done', done = {}, show = '';
@@ -237,6 +297,19 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
   });
   tally();
 
+  // which site gets an account on which network
+  var wh = el('tr'); wh.appendChild(el('th', '', 'Site'));
+  NETS.forEach(function (n) { wh.appendChild(el('th', '', n[1])); });
+  document.getElementById('where-head').appendChild(wh);
+  ALL.forEach(function (s) {
+    var tr = el('tr'); var th = el('th', '', SITES[s]); th.scope = 'row'; tr.appendChild(th);
+    NETS.forEach(function (n) {
+      var on = WHERE[s].indexOf(n[0]) >= 0, td = el('td', on ? 'todo' : '', on ? 'to open' : 'no');
+      td.id = 'w-' + s + '-' + n[0]; tr.appendChild(td);
+    });
+    document.getElementById('where-rows').appendChild(tr);
+  });
+
   // what the platform reports about itself, refreshed every morning
   var NAMES = { nostr: 'Nostr', bluesky: 'Bluesky', facebook: 'Facebook', instagram: 'Instagram', pinterest: 'Pinterest', youtube: 'YouTube', tiktok: 'TikTok', x: 'X', linkedin: 'LinkedIn', mastodon: 'Mastodon' };
   fetch('status.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (st) {
@@ -247,6 +320,18 @@ footer{margin:64px 0 48px;padding-top:18px;border-top:1px solid var(--line);font
       box.checked = true;
       var meta = box.parentNode.querySelector('.meta');
       if (meta) meta.insertBefore(el('span', 'seen', 'done, seen by the platform'), meta.firstChild);
+    });
+    Object.keys(st.progress || {}).forEach(function (id) {
+      var box = document.getElementById('t-' + id), p = st.progress[id];
+      if (!box || box.checked || !p || !p[1]) return;
+      var meta = box.parentNode.querySelector('.meta');
+      if (meta) meta.insertBefore(el('span', p[0] ? 'seen' : '', p[0] + ' of ' + p[1] + ' sites connected'), meta.firstChild);
+    });
+    Object.keys(st.sites || {}).forEach(function (s) {
+      ((st.sites[s] || {}).connected || []).forEach(function (c) {
+        var td = document.getElementById('w-' + s + '-' + c);
+        if (td) { td.className = 'live'; td.textContent = 'posting'; }
+      });
     });
     tally();
     document.querySelectorAll('.sitecard').forEach(function (card, i) {

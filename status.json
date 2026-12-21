@@ -1,22 +1,54 @@
 {
- "updated": "2026-12-21 08:20 UTC",
+ "updated": "2026-12-21 22:08 UTC",
  "done": {
   "gsc": false,
   "ai": false,
-  "bsky": false,
-  "meta": false,
   "resend": false,
-  "pin": false,
-  "bearly-social": false,
-  "video": false,
-  "linkedin": false,
   "counter": false,
   "kontor": false,
-  "ads": false
+  "ads": false,
+  "meta": false,
+  "bluesky": false,
+  "tiktok": false,
+  "youtube": false,
+  "pinterest": false,
+  "x": false,
+  "linkedin": false
+ },
+ "progress": {
+  "meta": [
+   0,
+   6
+  ],
+  "bluesky": [
+   0,
+   6
+  ],
+  "tiktok": [
+   0,
+   4
+  ],
+  "youtube": [
+   0,
+   4
+  ],
+  "pinterest": [
+   0,
+   4
+  ],
+  "x": [
+   0,
+   5
+  ],
+  "linkedin": [
+   0,
+   2
+  ]
  },
  "sites": {
   "grace": {
    "paused": false,
+   "connected": [],
    "channels_live": [
     "nostr"
    ],
@@ -37,6 +69,7 @@
   },
   "bearly": {
    "paused": false,
+   "connected": [],
    "channels_live": [],
    "channels_waiting": [
     "instagram",
@@ -54,6 +87,7 @@
   },
   "facets": {
    "paused": false,
+   "connected": [],
    "channels_live": [
     "nostr"
    ],
@@ -71,6 +105,7 @@
   },
   "azure": {
    "paused": false,
+   "connected": [],
    "channels_live": [],
    "channels_waiting": [
     "linkedin",
@@ -86,6 +121,7 @@
   },
   "games": {
    "paused": false,
+   "connected": [],
    "channels_live": [
     "nostr"
    ],
@@ -102,6 +138,7 @@
   },
   "kontor": {
    "paused": true,
+   "connected": [],
    "channels_live": [
     "nostr"
    ],
