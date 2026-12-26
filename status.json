@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 08:20 UTC",
+ "updated": "2026-12-26 08:20 UTC",
  "done": {
   "gsc": false,
   "ai": false,
@@ -64,8 +64,8 @@
    "published_7d": 3,
    "planned_7d": 30,
    "counted": true,
-   "studio_pieces": 121,
-   "studio_total": 236
+   "studio_pieces": 21,
+   "studio_total": 257
   },
   "bearly": {
    "paused": false,
@@ -82,8 +82,8 @@
    "published_7d": 0,
    "planned_7d": 19,
    "counted": false,
-   "studio_pieces": 65,
-   "studio_total": 115
+   "studio_pieces": 9,
+   "studio_total": 124
   },
   "facets": {
    "paused": false,
@@ -100,8 +100,8 @@
    "published_7d": 3,
    "planned_7d": 12,
    "counted": true,
-   "studio_pieces": 40,
-   "studio_total": 80
+   "studio_pieces": 8,
+   "studio_total": 88
   },
   "azure": {
    "paused": false,
@@ -116,8 +116,8 @@
    "published_7d": 0,
    "planned_7d": 7,
    "counted": true,
-   "studio_pieces": 28,
-   "studio_total": 62
+   "studio_pieces": 20,
+   "studio_total": 82
   },
   "games": {
    "paused": false,
@@ -130,10 +130,10 @@
     "facebook",
     "x"
    ],
-   "published_7d": 0,
+   "published_7d": 1,
    "planned_7d": 5,
    "counted": true,
-   "studio_pieces": 22,
+   "studio_pieces": 0,
    "studio_total": 33
   },
   "kontor": {
@@ -157,44 +157,38 @@
   }
  },
  "studio": {
-  "night": "2026-12-24",
+  "night": "2026-12-25",
   "queued": 0,
   "kinds": [
    {
     "label": "Daily picture",
-    "made": 30,
-    "candidates": 150,
-    "seconds": 2.4
+    "made": 10,
+    "candidates": 50,
+    "seconds": 2.2
    },
    {
     "label": "Daily video",
-    "made": 6,
-    "candidates": 6,
-    "seconds": 11.2
+    "made": 2,
+    "candidates": 2,
+    "seconds": 7.8
    },
    {
     "label": "Post picture",
-    "made": 195,
-    "candidates": 895,
+    "made": 30,
+    "candidates": 145,
     "seconds": 2.3
    },
    {
     "label": "Short video",
-    "made": 35,
-    "candidates": 105,
-    "seconds": 8.2
+    "made": 16,
+    "candidates": 48,
+    "seconds": 7.6
    },
    {
-    "label": "Animated graphic",
-    "made": 5,
-    "candidates": 15,
-    "seconds": 7.8
-   },
-   {
-    "label": "E-mail theme",
-    "made": 5,
-    "candidates": 15,
-    "seconds": 1.1
+    "label": "Pool picture",
+    "made": 4,
+    "candidates": 4,
+    "seconds": 277.1
    }
   ]
  }
