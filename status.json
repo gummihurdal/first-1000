@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 08:20 UTC",
+ "updated": "2026-12-27 08:20 UTC",
  "done": {
   "gsc": false,
   "ai": false,
@@ -64,8 +64,8 @@
    "published_7d": 3,
    "planned_7d": 30,
    "counted": true,
-   "studio_pieces": 21,
-   "studio_total": 257
+   "studio_pieces": 24,
+   "studio_total": 281
   },
   "bearly": {
    "paused": false,
@@ -82,8 +82,8 @@
    "published_7d": 0,
    "planned_7d": 19,
    "counted": false,
-   "studio_pieces": 9,
-   "studio_total": 124
+   "studio_pieces": 4,
+   "studio_total": 128
   },
   "facets": {
    "paused": false,
@@ -100,7 +100,7 @@
    "published_7d": 3,
    "planned_7d": 12,
    "counted": true,
-   "studio_pieces": 8,
+   "studio_pieces": 0,
    "studio_total": 88
   },
   "azure": {
@@ -116,7 +116,7 @@
    "published_7d": 0,
    "planned_7d": 7,
    "counted": true,
-   "studio_pieces": 20,
+   "studio_pieces": 0,
    "studio_total": 82
   },
   "games": {
@@ -157,14 +157,14 @@
   }
  },
  "studio": {
-  "night": "2026-12-25",
+  "night": "2026-12-26",
   "queued": 0,
   "kinds": [
    {
     "label": "Daily picture",
     "made": 10,
     "candidates": 50,
-    "seconds": 2.2
+    "seconds": 2.4
    },
    {
     "label": "Daily video",
@@ -174,21 +174,21 @@
    },
    {
     "label": "Post picture",
-    "made": 30,
-    "candidates": 145,
+    "made": 5,
+    "candidates": 25,
     "seconds": 2.3
    },
    {
     "label": "Short video",
-    "made": 16,
-    "candidates": 48,
-    "seconds": 7.6
+    "made": 11,
+    "candidates": 33,
+    "seconds": 7.7
    },
    {
     "label": "Pool picture",
-    "made": 4,
-    "candidates": 4,
-    "seconds": 277.1
+    "made": 32,
+    "candidates": 32,
+    "seconds": 266.3
    }
   ]
  }
