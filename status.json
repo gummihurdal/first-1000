@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 08:20 UTC",
+ "updated": "2027-01-02 08:20 UTC",
  "done": {
   "gsc": false,
   "ai": false,
@@ -62,11 +62,11 @@
     "x",
     "bluesky"
    ],
-   "published_7d": 8,
+   "published_7d": 10,
    "planned_7d": 138,
    "counted": true,
-   "studio_pieces": 382,
-   "studio_total": 780
+   "studio_pieces": 50,
+   "studio_total": 830
   },
   "bearly": {
    "paused": false,
@@ -83,8 +83,8 @@
    "published_7d": 0,
    "planned_7d": 19,
    "counted": false,
-   "studio_pieces": 8,
-   "studio_total": 189
+   "studio_pieces": 19,
+   "studio_total": 208
   },
   "facets": {
    "paused": false,
@@ -101,8 +101,8 @@
    "published_7d": 3,
    "planned_7d": 12,
    "counted": true,
-   "studio_pieces": 7,
-   "studio_total": 148
+   "studio_pieces": 15,
+   "studio_total": 163
   },
   "azure": {
    "paused": false,
@@ -117,8 +117,8 @@
    "published_7d": 0,
    "planned_7d": 7,
    "counted": true,
-   "studio_pieces": 0,
-   "studio_total": 150
+   "studio_pieces": 1,
+   "studio_total": 151
   },
   "games": {
    "paused": false,
@@ -134,8 +134,8 @@
    "published_7d": 1,
    "planned_7d": 5,
    "counted": true,
-   "studio_pieces": 19,
-   "studio_total": 61
+   "studio_pieces": 1,
+   "studio_total": 62
   },
   "kontor": {
    "paused": true,
@@ -158,38 +158,32 @@
   }
  },
  "studio": {
-  "night": "2026-12-29",
+  "night": "2027-01-01",
   "queued": 0,
   "kinds": [
    {
     "label": "Daily picture",
-    "made": 10,
-    "candidates": 50,
-    "seconds": 3.1
+    "made": 30,
+    "candidates": 150,
+    "seconds": 2.4
    },
    {
     "label": "Daily video",
-    "made": 2,
-    "candidates": 2,
-    "seconds": 15.1
+    "made": 6,
+    "candidates": 6,
+    "seconds": 10.7
    },
    {
     "label": "Post picture",
-    "made": 330,
-    "candidates": 445,
-    "seconds": 0.4
+    "made": 35,
+    "candidates": 155,
+    "seconds": 2.3
    },
    {
     "label": "Short video",
-    "made": 74,
-    "candidates": 102,
-    "seconds": 39.2
-   },
-   {
-    "label": "Pool picture",
-    "made": 32,
-    "candidates": 32,
-    "seconds": 355.5
+    "made": 15,
+    "candidates": 45,
+    "seconds": 7.8
    }
   ]
  }
